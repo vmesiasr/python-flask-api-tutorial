@@ -1,5 +1,4 @@
 from flask import Flask, jsonify, request
-
 app = Flask(__name__)
 
 todos = [{"label": "My first task", "done": False}]
@@ -13,9 +12,15 @@ def hello_world():
 
 @app.route('/todos', methods=['POST'])
 def add_new_todo():
+    todos = {
+       "task": "hacer la cama",
+       "task": "lavar ropa", 
+       
+
+    }
     request_body = request.json
     print("Incoming request with the following body", request_body)
-    return 'Response for the POST todo'
+    return jsonify (todos)
 
 
 
